@@ -18,7 +18,7 @@
 1. สมัคร/ล็อกอิน https://render.com (ทำเอง) และเชื่อม GitHub โดยให้สิทธิ์อ่าน repo `Y3en/home-safety-monitor` (เป็น private)
 2. Dashboard → **New** → **Blueprint** → เลือก repo นี้ → Render จะอ่าน `render.yaml`
 3. ตอนถูกถามค่า `DEVICE_API_TOKEN` ให้ใส่ค่าจากไฟล์ `FinalLab/fly-device-token.txt` (ค่าหลัง `DEVICE_API_TOKEN=`) ห้ามใส่ลงใน repo
-4. กด **Apply** แล้วรอ build/deploy เสร็จ ได้ URL แบบ `https://home-safety-monitor-xxxx.onrender.com` (HTTPS ให้อัตโนมัติ)
+4. กด **Apply** แล้วรอ build/deploy เสร็จ ได้ URL แบบ `https://home-safety-monitor.onrender.com` (HTTPS ให้อัตโนมัติ)
 5. ทดสอบ (แทน `<host>`):
 
 ```bash

@@ -3,7 +3,7 @@
 # จะหายเมื่อ service restart / redeploy / spin-down (ดู DEPLOY-RENDER.md)
 services:
   - type: web
-    name: home-safety-monitor
+    name: hsm-home01-4f7a2c
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
