@@ -1,0 +1,29 @@
+# Render Blueprint สำหรับ Home Safety Monitor (แผน Free)
+# ข้อจำกัดของ Free: filesystem เป็นแบบชั่วคราว ข้อมูล SQLite (ประวัติ, settings, events)
+# จะหายเมื่อ service restart / redeploy / spin-down (ดู DEPLOY-RENDER.md)
+services:
+  - type: web
+    name: home-safety-monitor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: DATA_MODE
+        value: live
+      - key: DEVICE_ID
+        value: home-01
+      # ไม่มี persistent disk บน Free: ไฟล์นี้อยู่บน filesystem ชั่วคราว
+      - key: DATABASE_PATH
+        value: /data/live.db
+      # ตั้งค่าเองใน Render dashboard ตอนสร้าง Blueprint (ห้ามใส่ค่าจริงในไฟล์นี้)
+      - key: DEVICE_API_TOKEN
+        sync: false
+      # PORT: Render กำหนดให้เอง (ค่าเริ่มต้น 10000) และ server อ่านจาก env PORT
