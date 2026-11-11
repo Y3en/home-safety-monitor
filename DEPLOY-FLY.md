@@ -55,7 +55,8 @@ env ที่ไม่ลับตั้งไว้ใน `fly.toml` แล้�
 
 ## 5. (ไม่บังคับ) ทดสอบ image ในเครื่องก่อน
 
-ต้องเปิด Docker Desktop ก่อน (ตอนเตรียมไฟล์นี้ Docker ปิดอยู่ จึง **ยังไม่เคย build image จริง**):
+ต้องเปิด Docker Desktop ก่อน (build และรัน image ทดสอบบนเครื่องแล้ว ผ่าน: healthz, telemetry, ข้อมูลอยู่ใน volume หลังสร้าง container ใหม่)
+บน Git Bash ของ Windows ให้ตั้ง `MSYS_NO_PATHCONV=1` ก่อนรัน `docker run -e DATABASE_PATH=/data/...` ไม่เช่นนั้น path จะถูกแปลงผิด:
 
 ```bash
 docker build -t hsm-test .
@@ -120,6 +121,6 @@ curl -I http://<host>/api/v1/devices/home-01/dashboard
 
 ## ข้อจำกัด
 
-- ยังไม่เคย build Docker image และยังไม่เคย deploy จริง (ทดสอบเฉพาะการติดตั้ง prod dependency + บูต `server/dist` ในโหมด production/live บน Windows)
+- build และรัน Docker image ในเครื่องผ่านแล้ว แต่ **ยังไม่เคย deploy ขึ้น Fly จริง** (`fly.toml` ยังไม่เคยผ่าน flyctl)
 - Container รันเป็น root เพื่อให้เขียน volume ได้ง่าย
 - Volume ผูกกับ 1 เครื่อง/1 region: ไม่มี failover ถ้าเครื่องหรือ host ล่ม จะ offline จนกว่าจะกู้
