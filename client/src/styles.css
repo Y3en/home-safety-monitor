@@ -443,10 +443,19 @@ small {
   border-color: color-mix(in srgb, var(--warn) 55%, transparent);
 }
 .tile-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.15rem 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.7rem;
   align-items: center;
+}
+.tile-head .tile-titles {
+  /* ชื่อกินความกว้างที่เหลือ ป้ายสถานะลงบรรทัดใต้ชื่อเสมอ เพื่อให้ตัวเลขของทุกการ์ดอยู่ระดับเดียวกัน */
+  flex: 1 1 calc(100% - 3.4rem);
+  min-width: 0;
+  min-height: 3.6rem;
+}
+.tile-head .badge {
+  flex: none;
 }
 .tile-icon {
   display: grid;
@@ -837,7 +846,7 @@ input[aria-invalid='true'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-/* จอเล็ก: ป้ายสถานะลงบรรทัดใหม่ใต้ชื่อ เพื่อไม่ให้ชื่อถูกบีบ */
+/* จอเล็ก */
 @media (max-width: 480px) {
   .main {
     padding: 0.9rem;
@@ -854,14 +863,6 @@ input[aria-invalid='true'] {
     width: 48px;
     height: 48px;
     border-radius: 15px;
-  }
-  .tile-head {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .tile-head .badge {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-top: 0.3rem;
   }
   .card {
     padding: 1rem;

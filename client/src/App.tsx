@@ -100,7 +100,7 @@ export default function App() {
       tone: 'danger',
       icon: 'shield-alert',
       urgent: true,
-      title: `ตรวจพบ: ${activeAlerts.map((h) => HAZARD_NAME[h]).join(' · ')}`,
+      title: `แจ้งเตือน: ${activeAlerts.map((h) => HAZARD_NAME[h]).join(' · ')}`,
       detail: 'ประเมินจากค่าเซนเซอร์ตามเกณฑ์ที่ตั้งไว้เท่านั้น ยังไม่ใช่การยืนยันว่ามีผู้บุกรุกหรือเพลิงไหม้',
     };
   } else if (sensorErrors.length > 0) {
