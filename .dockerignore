@@ -13,6 +13,4 @@ data
 .git
 Dockerfile
 .dockerignore
-fly.toml
-DEPLOY-FLY.md
 README.md

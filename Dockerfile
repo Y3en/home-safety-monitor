@@ -1,4 +1,4 @@
-# Home Safety Monitor - production image (Fly.io หรือ host ที่รัน Docker)
+# Home Safety Monitor - production image (Render หรือ host ที่รัน Docker)
 # ใช้ node:22-bookworm-slim (glibc) เพราะ better-sqlite3 มี prebuilt binary ให้ linux-x64
 # จึงติดตั้งด้วย --ignore-scripts ได้ ไม่ต้องมี compiler/python ใน image
 # (npm จะพยายามรัน node-gyp rebuild เองเมื่อเห็น binding.gyp ซึ่งไม่จำเป็นเพราะมี prebuilds)
