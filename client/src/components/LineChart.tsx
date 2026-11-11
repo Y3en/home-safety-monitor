@@ -14,13 +14,13 @@ interface Props {
   toMs: number;
   digits?: number;
   /** เส้นเกณฑ์แจ้งเตือน (แสดงเมื่อมีค่า) */
-  threshold?: { value: number; label: string } | null;
+  threshold?: { value: number; label: string; alertSide: 'above' | 'below' } | null;
   /** ช่วงแกน y ตายตัว ถ้าไม่ระบุคำนวณจากข้อมูล */
   fixedDomain?: [number, number];
 }
 
-const HEIGHT = 176;
-const M = { l: 46, r: 12, t: 12, b: 24 };
+const HEIGHT = 208;
+const M = { l: 42, r: 14, t: 14, b: 26 };
 
 function niceTicks(min: number, max: number, count: number): number[] {
   const span = max - min || 1;
@@ -122,7 +122,14 @@ export function LineChart({ title, unit, points, fromMs, toMs, digits = 1, thres
   return (
     <figure className="chart" ref={ref}>
       <figcaption>
-        <strong>{title}</strong> <span className="muted small">({unit})</span>
+        <span className="chart-title">
+          {title} <span className="muted small">({unit})</span>
+        </span>
+        {last && last.v !== null && (
+          <span className="chart-last" aria-hidden="true">
+            {fmtNum(last.v, digits)}
+          </span>
+        )}
       </figcaption>
       <svg
         width={width}
@@ -156,6 +163,13 @@ export function LineChart({ title, unit, points, fromMs, toMs, digits = 1, thres
 
         {threshold && threshold.value >= lo && threshold.value <= hi && (
           <g>
+            <rect
+              x={M.l}
+              width={plotW}
+              y={threshold.alertSide === 'above' ? M.t : y(threshold.value)}
+              height={threshold.alertSide === 'above' ? y(threshold.value) - M.t : M.t + plotH - y(threshold.value)}
+              className="alert-zone"
+            />
             <line
               x1={M.l}
               x2={width - M.r}
@@ -171,15 +185,27 @@ export function LineChart({ title, unit, points, fromMs, toMs, digits = 1, thres
 
         {segments.map((seg, i) =>
           seg.length === 1 ? (
-            <circle key={i} cx={x(seg[0]!.t)} cy={y(seg[0]!.v as number)} r={2.5} className="dot" />
+            <circle key={i} cx={x(seg[0]!.t)} cy={y(seg[0]!.v as number)} r={3} className="dot" />
           ) : (
-            <polyline
-              key={i}
-              className="line"
-              fill="none"
-              points={seg.map((p) => `${x(p.t).toFixed(1)},${y(p.v as number).toFixed(1)}`).join(' ')}
-            />
+            <g key={i}>
+              <path
+                className="area"
+                d={`M${x(seg[0]!.t).toFixed(1)},${(M.t + plotH).toFixed(1)} ${seg
+                  .map((p) => `L${x(p.t).toFixed(1)},${y(p.v as number).toFixed(1)}`)
+                  .join(' ')} L${x(seg[seg.length - 1]!.t).toFixed(1)},${(M.t + plotH).toFixed(1)} Z`}
+              />
+              <polyline
+                className="line"
+                fill="none"
+                points={seg.map((p) => `${x(p.t).toFixed(1)},${y(p.v as number).toFixed(1)}`).join(' ')}
+              />
+            </g>
           ),
+        )}
+
+        {/* จุดล่าสุด: วงแหวนสีพื้นผิว 2px ให้จุดไม่กลืนกับเส้น */}
+        {last && last.v !== null && !hover && (
+          <circle cx={x(last.t)} cy={y(last.v)} r={4.5} className="dot dot-ring" />
         )}
 
         {values.length === 0 && (
@@ -191,13 +217,23 @@ export function LineChart({ title, unit, points, fromMs, toMs, digits = 1, thres
         {hover && hover.v !== null && (
           <g pointerEvents="none">
             <line x1={x(hover.t)} x2={x(hover.t)} y1={M.t} y2={M.t + plotH} className="hover-line" />
-            <circle cx={x(hover.t)} cy={y(hover.v)} r={4} className="dot" />
+            <circle cx={x(hover.t)} cy={y(hover.v)} r={5} className="dot dot-ring" />
           </g>
         )}
       </svg>
       {hover && hover.v !== null && (
-        <div className="chart-tip" role="status">
-          {fmtNum(hover.v, digits)} {unit} · {formatDateTime(hover.t)}
+        <div
+          className="chart-tip"
+          role="status"
+          style={{
+            left: Math.min(Math.max(x(hover.t), 70), width - 70),
+            top: Math.max(y(hover.v) + 26, 40),
+          }}
+        >
+          <strong>
+            {fmtNum(hover.v, digits)} <span>{unit}</span>
+          </strong>
+          <span>{formatDateTime(hover.t)}</span>
         </div>
       )}
     </figure>

@@ -1,11 +1,12 @@
 import type { EventItem, Hazard, StateName } from './types';
 import { fmtNum } from './format';
+import type { IconName } from './components/Icon';
 
 export type Tone = 'ok' | 'danger' | 'warn' | 'info' | 'muted';
 
 export interface StateView {
   label: string;
-  icon: string; // สัญลักษณ์ประกอบเพื่อไม่ใช้สีอย่างเดียว
+  icon: IconName; // ไอคอนประกอบเพื่อไม่ใช้สีอย่างเดียว
   tone: Tone;
 }
 
@@ -19,19 +20,19 @@ export const HAZARD_NAME: Record<Hazard, string> = {
 export function stateView(hazard: Hazard, state: StateName | 'unknown'): StateView {
   switch (state) {
     case 'normal':
-      return { label: 'ปกติ', icon: '✔', tone: 'ok' };
+      return { label: 'ปกติ', icon: 'check', tone: 'ok' };
     case 'alert':
-      return { label: HAZARD_NAME[hazard], icon: '⚠', tone: 'danger' };
+      return { label: HAZARD_NAME[hazard], icon: 'alert', tone: 'danger' };
     case 'sensor_error':
-      return { label: 'เซนเซอร์ผิดพลาด', icon: '✖', tone: 'warn' };
+      return { label: 'เซนเซอร์ผิดพลาด', icon: 'x', tone: 'warn' };
     case 'uncalibrated':
-      return { label: 'ยังไม่สอบเทียบ', icon: '⚙', tone: 'info' };
+      return { label: 'ยังไม่สอบเทียบ', icon: 'sliders', tone: 'info' };
     case 'disarmed':
-      return { label: 'ยังไม่เปิดเฝ้าระวัง', icon: '⏸', tone: 'muted' };
+      return { label: 'ยังไม่เปิดเฝ้าระวัง', icon: 'pause', tone: 'muted' };
     case 'offline':
-      return { label: 'ไม่ทราบสถานะ (ออฟไลน์)', icon: '?', tone: 'muted' };
+      return { label: 'ไม่ทราบสถานะ (ออฟไลน์)', icon: 'help', tone: 'muted' };
     default:
-      return { label: 'ไม่ทราบสถานะ', icon: '?', tone: 'muted' };
+      return { label: 'ไม่ทราบสถานะ', icon: 'help', tone: 'muted' };
   }
 }
 

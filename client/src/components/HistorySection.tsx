@@ -57,7 +57,7 @@ export function HistorySection({ settings }: { settings: Settings | null }) {
               toMs={Date.parse(data.to)}
               threshold={
                 settings?.armed
-                  ? { value: settings.intrusion_distance_cm, label: `เกณฑ์ ≤ ${settings.intrusion_distance_cm}` }
+                  ? { value: settings.intrusion_distance_cm, label: `เกณฑ์ ≤ ${settings.intrusion_distance_cm}`, alertSide: 'below' }
                   : null
               }
             />
@@ -69,7 +69,9 @@ export function HistorySection({ settings }: { settings: Settings | null }) {
               fromMs={Date.parse(data.from)}
               toMs={Date.parse(data.to)}
               threshold={
-                settings ? { value: settings.heat_threshold_c, label: `เกณฑ์ ≥ ${settings.heat_threshold_c}` } : null
+                settings
+                  ? { value: settings.heat_threshold_c, label: `เกณฑ์ ≥ ${settings.heat_threshold_c}`, alertSide: 'above' }
+                  : null
               }
             />
             <LineChart
@@ -85,6 +87,7 @@ export function HistorySection({ settings }: { settings: Settings | null }) {
                   ? {
                       value: settings.water_threshold_raw,
                       label: `เกณฑ์ ${settings.water_trigger === 'above' ? '≥' : '≤'} ${settings.water_threshold_raw}`,
+                      alertSide: settings.water_trigger,
                     }
                   : null
               }
