@@ -1,6 +1,7 @@
 import { formatDateTime } from '../format';
 import type { Tone } from '../stateView';
 import { Icon, type IconName } from './Icon';
+import { ThemeToggle } from './ThemeToggle';
 
 export interface ConnectionView {
   label: string;
@@ -48,6 +49,7 @@ export function Header(p: Props) {
             <Icon name={p.connection.icon} size={14} />
             {p.connection.label}
           </span>
+          <ThemeToggle />
           <button
             type="button"
             role="switch"

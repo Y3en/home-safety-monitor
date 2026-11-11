@@ -46,7 +46,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
 
     --bg: #111110;
@@ -81,6 +81,45 @@
 
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #111110;
+  --surface: #1a1a19;
+  --surface-2: #242422;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --ink-3: #898781;
+  --border: #2c2c2a;
+  --border-strong: #3d3d3a;
+  --grid: #262624;
+
+  --accent: #6da7ec;
+  --accent-ink: #0b0b0b;
+  --accent-soft: rgba(109, 167, 236, 0.14);
+  --focus: #6da7ec;
+
+  --ok-ink: #3fcf3f;
+  --ok-bg: rgba(12, 163, 12, 0.16);
+  --danger: #e66767;
+  --danger-ink: #f08a8a;
+  --danger-bg: rgba(230, 103, 103, 0.14);
+  --warn-ink: #fab219;
+  --warn-bg: rgba(250, 178, 25, 0.14);
+  --info: #3987e5;
+  --info-ink: #86b6ef;
+  --info-bg: rgba(57, 135, 229, 0.16);
+  --neutral-ink: #c3c2b7;
+  --neutral-bg: rgba(137, 135, 129, 0.18);
+
+  --series: #3987e5;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+/* เลือกโหมดสว่างเอง: ทับค่าของระบบที่เป็นโหมดมืด */
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 /* โทนสถานะ: ตั้งค่าตัวแปรชุดเดียว แล้วให้ป้าย การ์ด และแถบวัดใช้ร่วมกัน */
@@ -296,6 +335,36 @@ small {
 }
 .switch[aria-checked='true'] .switch-thumb {
   transform: translateX(18px);
+}
+
+/* ---------- ตัวเลือกโหมดสี ---------- */
+.theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.theme-toggle button:hover:not(.theme-on) {
+  color: var(--ink);
+}
+.theme-toggle .theme-on {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 /* ---------- ปุ่ม ---------- */

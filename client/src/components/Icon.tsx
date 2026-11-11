@@ -16,7 +16,10 @@ export type IconName =
   | 'droplet'
   | 'clock'
   | 'dot'
-  | 'info';
+  | 'info'
+  | 'sun'
+  | 'moon'
+  | 'monitor';
 
 const PATHS: Record<IconName, string[]> = {
   check: ['M20 6 9 17l-5-5'],
@@ -34,6 +37,19 @@ const PATHS: Record<IconName, string[]> = {
   clock: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 6v6l4 2'],
   dot: ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
   info: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 16v-4', 'M12 8h.01'],
+  sun: [
+    'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    'M12 2v2',
+    'M12 20v2',
+    'M4.93 4.93l1.41 1.41',
+    'M17.66 17.66l1.41 1.41',
+    'M2 12h2',
+    'M20 12h2',
+    'M4.93 19.07l1.41-1.41',
+    'M17.66 6.34l1.41-1.41',
+  ],
+  moon: ['M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
+  monitor: ['M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z', 'M8 21h8', 'M12 17v4'],
 };
 
 export function Icon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {

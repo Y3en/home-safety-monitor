@@ -7,6 +7,13 @@
     <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     <title>Home Safety Monitor</title>
+    <script>
+      // ตั้งโหมดสี (สว่าง/มืด) ก่อนวาดหน้า กันหน้าวาบสีผิดโหมดตอนโหลด
+      try {
+        var t = localStorage.getItem('hsm-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
